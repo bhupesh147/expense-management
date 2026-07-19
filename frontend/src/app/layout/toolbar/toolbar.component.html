@@ -1,0 +1,104 @@
+<header class="toolbar">
+
+    <!-- Left -->
+
+    <div class="toolbar-left">
+
+        <div class="page-info">
+
+            <h2>{{pageTitle}}</h2>
+
+            <span>{{pageSubtitle}}</span>
+
+        </div>
+
+    </div>
+
+    <!-- Right -->
+
+    <div class="toolbar-right">
+
+        <!-- Theme -->
+
+        <button
+            class="icon-btn"
+            type="button">
+
+            <mat-icon>
+                light_mode
+            </mat-icon>
+
+        </button>
+
+        <!-- Profile -->
+
+        <button
+            mat-icon-button
+            class="profile-btn"
+            [matMenuTriggerFor]="profileMenu">
+
+            <div class="avatar">
+
+                {{user.avatar}}
+
+            </div>
+
+        </button>
+
+    </div>
+
+</header>
+
+<mat-menu
+    #profileMenu="matMenu"
+    class="profile-menu">
+
+    <div class="user-header">
+
+        <div class="avatar large">
+
+            {{user.avatar}}
+
+        </div>
+
+        <div>
+
+            <div class="name">
+
+                {{user.fullName}}
+
+            </div>
+
+            <div class="role">
+
+                {{user.role}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <button
+        mat-menu-item
+        routerLink="/profile">
+
+        <mat-icon>person</mat-icon>
+
+        <span>Profile</span>
+
+    </button>
+
+    <button
+        mat-menu-item
+        (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        <span>Logout</span>
+
+    </button>
+
+</mat-menu>

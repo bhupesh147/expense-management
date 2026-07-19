@@ -1,0 +1,15 @@
+<div
+  class="loading-overlay"
+  *ngIf="loadingService.loading$ | async">
+
+  <div class="loading-card">
+
+    <mat-spinner diameter="55"></mat-spinner>
+
+    <h3>Loading...</h3>
+
+    <p>Please wait</p>
+
+  </div>
+
+</div>

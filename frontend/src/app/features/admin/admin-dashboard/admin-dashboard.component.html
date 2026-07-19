@@ -1,0 +1,385 @@
+<div class="dashboard">
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <div class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+                {{ getGreeting() }}, Admin 👋
+            </h1>
+
+            <p>
+                Welcome back! Here's today's organization overview.
+            </p>
+
+            <span>
+                {{ today | date:'EEEE, dd MMMM yyyy' }}
+            </span>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="pending-box">
+
+                <small>Pending Approvals</small>
+
+                <h2>{{pendingApprovals}}</h2>
+
+            </div>
+
+            <button
+                mat-raised-button
+                color="primary"
+                class="review-btn">
+
+                <mat-icon>
+
+                    approval
+
+                </mat-icon>
+
+                Review Requests
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         KPI CARDS
+    ====================================== -->
+
+    <div class="stats-grid">
+
+        <div
+            class="stat-card"
+            *ngFor="let card of cards">
+
+            <div
+                class="icon-box"
+                [ngClass]="card.color">
+
+                <mat-icon>
+
+                    {{card.icon}}
+
+                </mat-icon>
+
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+
+                    {{card.title}}
+
+                </span>
+
+                <h2>
+
+                    {{card.value}}
+
+                </h2>
+
+                <small>
+
+                    {{card.subtitle}}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+    <!-- =====================================
+         Recent Expense Requests
+    ====================================== -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Recent Expense Requests</h3>
+
+            <button>
+
+                View All
+
+            </button>
+
+        </div>
+
+        <div
+            class="expense-row"
+            *ngFor="let expense of recentRequests">
+
+            <div class="employee">
+
+                <div class="avatar">
+
+                    {{expense.employee.charAt(0)}}
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        {{expense.employee}}
+
+                    </h4>
+
+                    <small>
+
+                        {{expense.category}}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            <strong>
+
+                ₹{{expense.amount}}
+
+            </strong>
+
+            <span
+                class="status"
+                [ngClass]="expense.status.toLowerCase()">
+
+                {{expense.status}}
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         Expense Status
+    ====================================== -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Expense Status</h3>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+
+                baseChart
+
+                [data]="statusChartData"
+
+                [options]="doughnutOptions"
+
+                type="doughnut">
+
+            </canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="analytics-grid">
+
+    <!-- Monthly Trend -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Monthly Expense Trend</h3>
+
+            <span>Last 6 Months</span>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+                baseChart
+                [data]="expenseTrendData"
+                [options]="lineChartOptions"
+                type="line">
+            </canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Category -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Expense Categories</h3>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+                baseChart
+                [data]="categoryChartData"
+                [options]="doughnutOptions"
+                type="doughnut">
+            </canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="analytics-grid">
+
+    <!-- Category Distribution -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Expense by Category</h3>
+
+            <button>View Report</button>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+                baseChart
+                [data]="categoryChartData"
+                [options]="doughnutOptions"
+                type="doughnut">
+
+            </canvas>
+
+        </div>
+
+    </div>
+
+    <!-- User Registration -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>User Registration Trend</h3>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+                baseChart
+                [data]="userChartData"
+                [options]="lineOptions"
+                type="line">
+
+            </canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="analytics-grid">
+
+    <!-- Recent Users -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Recent Users</h3>
+
+            <button>View All</button>
+
+        </div>
+
+        <div
+            class="user-row"
+            *ngFor="let user of recentUsers">
+
+            <div class="avatar">
+
+                {{ user.name.charAt(0) }}
+
+            </div>
+
+            <div class="user-info">
+
+                <strong>{{ user.name }}</strong>
+
+                <span>{{ user.role }}</span>
+
+            </div>
+
+            <small>{{ user.joined }}</small>
+
+        </div>
+
+    </div>
+
+    <!-- Latest Requests -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Latest Expense Requests</h3>
+
+            <button>View All</button>
+
+        </div>
+
+        <div
+            class="request-row"
+            *ngFor="let request of latestRequests">
+
+            <div>
+
+                <strong>{{ request.employee }}</strong>
+
+                <span>{{ request.category }}</span>
+
+            </div>
+
+            <div>
+
+                <strong>₹{{ request.amount }}</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+

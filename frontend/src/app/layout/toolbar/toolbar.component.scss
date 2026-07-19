@@ -1,0 +1,187 @@
+:host{
+    display:block;
+}
+
+/* Toolbar */
+
+.toolbar{
+
+    height:72px;
+
+    background:#fff;
+
+    border-bottom:1px solid #e2e8f0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 28px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+}
+
+/* Left */
+
+.page-info h2{
+
+    margin:0;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#0f172a;
+
+}
+
+.page-info span{
+
+    color:#64748b;
+
+    font-size:14px;
+
+}
+
+/* Right */
+
+.toolbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+/* Theme */
+
+.icon-btn{
+
+    width:44px;
+
+    height:44px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f8fafc;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.icon-btn:hover{
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+}
+
+/* Avatar */
+
+.profile-btn{
+
+    padding:0;
+
+    width:46px;
+
+    height:46px;
+
+}
+
+.avatar{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+    font-size:18px;
+
+}
+
+.avatar.large{
+
+    width:52px;
+
+    height:52px;
+
+    font-size:20px;
+
+}
+
+/* Menu */
+
+.user-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:16px;
+
+    min-width:240px;
+
+}
+
+.name{
+
+    font-weight:600;
+
+    color:#0f172a;
+
+}
+
+.role{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:#64748b;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+}
+
+.mat-mdc-menu-item{
+
+    height:46px;
+
+}

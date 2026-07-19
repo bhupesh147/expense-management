@@ -1,0 +1,17 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <button
+    mat-icon-button
+    type="button"
+    aria-label="Toggle navigation menu"
+    (click)="onMenuToggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="header-title">{{ appTitle }}</span>
+
+  <span class="header-spacer"></span>
+
+  <button mat-icon-button type="button" aria-label="Account menu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+</mat-toolbar>

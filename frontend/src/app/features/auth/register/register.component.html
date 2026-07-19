@@ -1,0 +1,225 @@
+<div class="login-page">
+
+  <!-- LEFT PANEL -->
+
+  <div class="left-panel">
+
+    <mat-card class="login-card">
+
+      <div class="logo">
+
+        <div class="logo-icon">
+          <mat-icon>person_add</mat-icon>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p>
+          Create your Expense Management account
+        </p>
+
+      </div>
+
+      <form
+        [formGroup]="registerForm"
+        class="login-form"
+        (ngSubmit)="onRegister()">
+
+        <!-- Full Name -->
+
+        <label class="field-group">
+
+          <span class="field-label">
+            Full Name
+          </span>
+
+          <div class="input-shell">
+
+            <mat-icon class="field-icon">
+              badge
+            </mat-icon>
+
+            <input
+              type="text"
+              formControlName="fullName"
+              placeholder="Enter your full name">
+
+          </div>
+
+        </label>
+
+        <!-- Username -->
+
+        <label class="field-group">
+
+          <span class="field-label">
+            Username
+          </span>
+
+          <div class="input-shell">
+
+            <mat-icon class="field-icon">
+              person_outline
+            </mat-icon>
+
+            <input
+              type="text"
+              formControlName="username"
+              placeholder="Choose username">
+
+          </div>
+
+        </label>
+
+        <!-- Email -->
+
+        <label class="field-group">
+
+          <span class="field-label">
+            Email
+          </span>
+
+          <div class="input-shell">
+
+            <mat-icon class="field-icon">
+              mail_outline
+            </mat-icon>
+
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Enter email">
+
+          </div>
+
+        </label>
+
+        <!-- Password -->
+
+        <label class="field-group">
+
+          <span class="field-label">
+            Password
+          </span>
+
+          <div class="input-shell">
+
+            <mat-icon class="field-icon">
+              lock_outline
+            </mat-icon>
+
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              placeholder="Enter password">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="hidePassword=!hidePassword">
+
+              <mat-icon>
+
+                {{hidePassword ? 'visibility_off':'visibility'}}
+
+              </mat-icon>
+
+            </button>
+
+          </div>
+
+        </label>
+
+        <!-- Confirm Password -->
+
+        <label class="field-group">
+
+          <span class="field-label">
+            Confirm Password
+          </span>
+
+          <div class="input-shell">
+
+            <mat-icon class="field-icon">
+              lock_reset
+            </mat-icon>
+
+            <input
+              [type]="hideConfirmPassword ? 'password':'text'"
+              formControlName="confirmPassword"
+              placeholder="Confirm password">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="hideConfirmPassword=!hideConfirmPassword">
+
+              <mat-icon>
+
+                {{hideConfirmPassword ? 'visibility_off':'visibility'}}
+
+              </mat-icon>
+
+            </button>
+
+          </div>
+
+        </label>
+
+<button
+    mat-raised-button
+    color="primary"
+    class="register-btn"
+    type="submit"
+    [disabled]="registerForm.invalid">
+
+   Create Account
+
+</button>
+
+      </form>
+
+      <div class="divider">
+        <span>OR</span>
+      </div>
+
+      <div class="register">
+
+        Already have an account?
+
+        <a routerLink="/login">
+
+          Login
+
+        </a>
+
+      </div>
+
+    </mat-card>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+
+  <div class="right-panel">
+
+    <img
+      src="assets/images/expense-login.svg"
+      alt="Expense Management">
+
+    <h2>
+
+      Take Control of Your Expenses
+
+    </h2>
+
+    <p>
+
+      Create your account and start tracking expenses,
+      managing budgets and generating insightful reports.
+
+    </p>
+
+  </div>
+
+</div>

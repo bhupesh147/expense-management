@@ -1,0 +1,229 @@
+:host{
+    display:block;
+}
+
+.sidebar{
+
+    width:260px;
+
+    height:100vh;
+
+    background:#fff;
+
+    border-right:1px solid #e5e7eb;
+
+    display:flex;
+
+    flex-direction:column;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.sidebar.collapsed{
+
+    width:84px;
+
+}
+
+/* Logo */
+
+.logo{
+
+    height:76px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:0 20px;
+
+    border-bottom:1px solid #eef2f7;
+
+}
+
+.logo-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:14px;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.logo-icon mat-icon{
+
+    font-size:26px;
+
+}
+
+.logo-text h2{
+
+    margin:0;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#0f172a;
+
+}
+
+.logo-text span{
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+/* Collapse */
+
+.collapse-btn{
+
+    position:absolute;
+
+    right:-16px;
+
+    top:86px;
+
+    width:32px;
+
+    height:32px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:0 6px 18px rgba(37,99,235,.25);
+
+}
+
+/* Menu */
+
+nav{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:20px 12px;
+
+}
+
+.section-title{
+
+    font-size:11px;
+
+    color:#94a3b8;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin:18px 16px 10px;
+
+}
+
+.menu-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    height:50px;
+
+    padding:0 16px;
+
+    margin-bottom:6px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:#475569;
+
+    font-weight:600;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.menu-item mat-icon{
+
+    font-size:22px;
+
+}
+
+.menu-item:hover{
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+}
+
+.menu-item.active{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    box-shadow:0 8px 18px rgba(37,99,235,.25);
+
+}
+
+/* Bottom */
+
+.bottom-section{
+
+    border-top:1px solid #eef2f7;
+
+    padding:14px 12px;
+
+}
+
+.logout{
+
+    color:#ef4444;
+
+}
+
+.logout:hover{
+
+    background:#fef2f2;
+
+    color:#dc2626;
+
+}

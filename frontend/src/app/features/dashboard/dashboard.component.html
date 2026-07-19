@@ -1,0 +1,548 @@
+<div class="dashboard">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+
+                {{getGreeting()}}
+
+                👋
+
+            </h1>
+
+            <p>
+
+                Welcome back! Track your submitted expenses and reimbursement requests.
+
+            </p>
+
+            <span>
+
+                {{today | date:'EEEE, dd MMMM yyyy'}}
+
+            </span>
+
+        </div>
+
+        <button
+            mat-raised-button
+            color="primary"
+            class="submit-btn"
+            (click)="addExpense()">
+
+            <mat-icon>
+
+                add
+
+            </mat-icon>
+
+            Submit Expense
+
+        </button>
+
+    </div>
+
+    <!-- =========================
+         Statistics
+    ========================== -->
+
+    <div class="stats-grid">
+
+        <div
+            class="stat-card"
+            *ngFor="let card of cards">
+
+            <div
+                class="icon-box"
+                [ngClass]="card.color">
+
+                <mat-icon>
+
+                    {{card.icon}}
+
+                </mat-icon>
+
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+
+                    {{card.title}}
+
+                </span>
+
+                <h2>
+
+                    {{card.value}}
+
+                </h2>
+
+                <small>
+
+                    {{card.subtitle}}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     Dashboard Middle
+======================================= -->
+
+<div class="dashboard-grid">
+
+    <!-- Recent Expenses -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                Recent Expense Requests
+
+            </h3>
+
+            <button>
+
+                View All
+
+            </button>
+
+        </div>
+
+        <div
+            *ngFor="let expense of recentExpenses"
+            class="expense-row">
+
+            <div class="expense-left">
+
+                <div class="expense-icon">
+
+                    <mat-icon>
+
+                        payments
+
+                    </mat-icon>
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        {{expense.title}}
+
+                    </h4>
+
+                    <span>
+
+                        {{expense.category}}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="expense-middle">
+
+                ₹{{expense.amount}}
+
+            </div>
+
+            <div>
+
+                <span
+                    class="status-chip"
+                    [ngClass]="expense.status.toLowerCase()">
+
+                    {{expense.status}}
+
+                </span>
+
+            </div>
+
+            <div class="expense-date">
+
+                {{expense.date}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Approval Summary -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                Approval Summary
+
+            </h3>
+
+        </div>
+
+        <div
+            *ngFor="let item of approvalSummary"
+            class="summary-row">
+
+            <div class="summary-top">
+
+                <span>
+
+                    {{item.title}}
+
+                </span>
+
+                <strong>
+
+                    {{item.value}}%
+
+                </strong>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-fill"
+                    [ngClass]="item.color"
+                    [style.width.%]="item.value">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ===============================
+     Budget + Expense Trend
+================================ -->
+<div class="analytics-grid">
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Budget Overview</h3>
+
+            <small>{{ today | date:'MMMM yyyy' }}</small>
+
+        </div>
+
+        <div class="budget-box">
+
+            <div class="budget-value">
+
+                ₹{{ budgetOverview.remaining | number:'1.0-0' }}
+
+            </div>
+
+            <span class="budget-label">
+
+                Remaining Budget
+
+            </span>
+
+            <mat-progress-bar
+                mode="determinate"
+                [value]="budgetOverview.usedPercentage || 0">
+
+            </mat-progress-bar>
+
+            <div class="budget-stats">
+
+                <div>
+
+                    <span>Total Budget</span>
+
+                    <strong>
+
+                        ₹{{ budgetOverview.totalBudget | number:'1.0-0' }}
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Spent</span>
+
+                    <strong class="expense">
+
+                        ₹{{ budgetOverview.spent | number:'1.0-0' }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Expense Trend -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Monthly Expense Trend</h3>
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas
+                baseChart
+                [data]="expenseTrendData"
+                [options]="lineOptions"
+                type="line">
+
+            </canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     Phase 4
+====================================== -->
+
+<div class="bottom-grid">
+
+    <!-- Category Distribution -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Category Distribution</h3>
+
+            <button>View Details</button>
+
+        </div>
+
+        <div class="doughnut-chart">
+
+            <canvas
+                baseChart
+                [data]="categoryChartData"
+                [options]="doughnutOptions"
+                type="doughnut">
+
+            </canvas>
+
+        </div>
+
+        <div class="category-list">
+
+            <div
+                class="category-item"
+                *ngFor="let category of categories">
+
+                <div class="category-left">
+
+                    <span
+                        class="dot"
+                        [style.background]="category.color">
+
+                    </span>
+
+                    <span>
+
+                        {{category.name}}
+
+                    </span>
+
+                </div>
+
+                <strong>
+
+                    ₹{{category.amount}}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Expenses -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>Recent Expense Requests</h3>
+
+            <button>View All</button>
+
+        </div>
+
+        <div
+            class="expense-row"
+            *ngFor="let expense of recentExpenses">
+
+            <div class="expense-left">
+
+                <div class="expense-icon">
+
+                    <mat-icon>
+
+                        {{expense.icon}}
+
+                    </mat-icon>
+
+                </div>
+
+                <div>
+
+                    <h4>{{expense.title}}</h4>
+
+                    <span>{{expense.category}}</span>
+
+                </div>
+
+            </div>
+
+            <div class="expense-middle">
+
+                ₹{{expense.amount}}
+
+            </div>
+
+            <div class="expense-date">
+
+                {{expense.date}}
+
+            </div>
+
+            <div>
+
+                <span
+                    class="status-chip"
+                    [ngClass]="expense.status.toLowerCase()">
+
+                    {{expense.status}}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="bottom-grid">
+
+  <!-- Upcoming Bills -->
+
+  <div class="dashboard-card">
+
+    <div class="card-header">
+      <h3>Upcoming Bills</h3>
+      <button>View All</button>
+    </div>
+
+    <div
+      class="bill-row"
+      *ngFor="let bill of upcomingBills">
+
+      <div class="bill-left">
+
+        <div class="bill-icon">
+          <mat-icon>{{bill.icon}}</mat-icon>
+        </div>
+
+        <div>
+
+          <h4>{{bill.title}}</h4>
+
+          <span>
+            Due {{bill.dueDate}}
+          </span>
+
+        </div>
+
+      </div>
+
+      <strong>
+
+        ₹{{bill.amount}}
+
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- Recent Activity -->
+
+  <div class="dashboard-card">
+
+    <div class="card-header">
+      <h3>Recent Activity</h3>
+    </div>
+
+    <div
+      class="activity-row"
+      *ngFor="let activity of activities">
+
+      <div
+        class="timeline-dot"
+        [ngClass]="activity.color">
+
+      </div>
+
+      <div class="activity-content">
+
+        <h4>
+
+          {{activity.title}}
+
+        </h4>
+
+        <span>
+
+          {{activity.time}}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

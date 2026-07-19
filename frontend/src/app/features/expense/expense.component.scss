@@ -1,0 +1,269 @@
+.page-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:24px;
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+.page-header h2{
+
+margin:0;
+
+font-size:28px;
+
+font-weight:700;
+
+color:#0f172a;
+
+}
+
+.page-header p{
+
+margin-top:6px;
+
+color:#64748b;
+
+}
+
+.toolbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.search-box{
+
+width:350px;
+
+height:46px;
+
+display:flex;
+
+align-items:center;
+
+padding:0 15px;
+
+background:white;
+
+border:1px solid #dbe3ee;
+
+border-radius:12px;
+
+transition:.2s;
+
+}
+
+.search-box:focus-within{
+
+border-color:#2563eb;
+
+box-shadow:0 0 0 3px rgba(37,99,235,.1);
+
+}
+
+.search-box mat-icon{
+
+color:#64748b;
+
+margin-right:10px;
+
+}
+
+.search-box input{
+
+width:100%;
+
+border:none;
+
+outline:none;
+
+background:transparent;
+
+font-size:14px;
+
+}
+
+.expense-container{
+
+background:white;
+
+border-radius:16px;
+
+padding:24px;
+
+box-shadow:0 8px 24px rgba(15,23,42,.08);
+
+overflow-x:auto;
+
+}
+
+table{
+
+width:100%;
+
+}
+
+th{
+
+background:#f8fafc;
+
+font-weight:700;
+
+color:#334155;
+
+}
+
+td{
+
+color:#475569;
+
+}
+
+.mat-mdc-row{
+
+transition:.2s;
+
+}
+
+.mat-mdc-row:hover{
+
+background:#f8fafc;
+
+}
+
+.loading{
+
+height:280px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.empty-state{
+
+padding:70px 20px;
+
+text-align:center;
+
+}
+
+.empty-state mat-icon{
+
+font-size:70px;
+
+width:70px;
+
+height:70px;
+
+color:#cbd5e1;
+
+}
+
+.empty-state h3{
+
+margin:18px 0 8px;
+
+font-size:22px;
+
+color:#334155;
+
+}
+
+.empty-state p{
+
+color:#64748b;
+
+}
+
+@media(max-width:768px){
+
+.page-header,
+
+.toolbar{
+
+flex-direction:column;
+
+align-items:stretch;
+
+}
+
+.search-box{
+
+width:100%;
+
+}
+
+}
+
+.status-badge{
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+.pending{
+
+    background:#fff3cd;
+
+    color:#856404;
+
+}
+
+.approved{
+
+    background:#d4edda;
+
+    color:#155724;
+
+}
+
+.rejected{
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+}
+
+.reject-reason{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#d32f2f;
+
+    font-size:12px;
+
+}

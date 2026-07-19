@@ -1,0 +1,123 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <mat-icon>account_balance_wallet</mat-icon>
+
+        </div>
+
+        <div
+            class="logo-text"
+            *ngIf="!collapsed">
+
+            <h2>Expense</h2>
+
+            <span>Management</span>
+
+        </div>
+
+    </div>
+
+    <!-- Collapse -->
+
+    <button
+        class="collapse-btn"
+        (click)="toggleSidebar()">
+
+        <mat-icon>
+
+            {{collapsed ? 'chevron_right' : 'chevron_left'}}
+
+        </mat-icon>
+
+    </button>
+
+    <!-- Menu -->
+
+    <nav>
+
+        <ng-container *ngFor="let section of sections">
+
+            <div
+                class="section-title"
+                *ngIf="!collapsed && getMenus(section).length">
+
+                {{section}}
+
+            </div>
+
+            <a
+                *ngFor="let menu of getMenus(section)"
+                class="menu-item"
+                [routerLink]="menu.route"
+                routerLinkActive="active"
+                [matTooltip]="collapsed ? menu.title : ''">
+
+                <mat-icon>
+
+                    {{menu.icon}}
+
+                </mat-icon>
+
+                <span *ngIf="!collapsed">
+
+                    {{menu.title}}
+
+                </span>
+
+            </a>
+
+        </ng-container>
+
+    </nav>
+
+    <!-- Bottom -->
+
+    <div class="bottom-section">
+
+        <a
+            routerLink="/profile"
+            routerLinkActive="active"
+            class="menu-item"
+            [matTooltip]="collapsed ? 'Profile' : ''">
+
+            <mat-icon>
+
+                person
+
+            </mat-icon>
+
+            <span *ngIf="!collapsed">
+
+                Profile
+
+            </span>
+
+        </a>
+
+        <a
+            class="menu-item logout"
+            (click)="logout()"
+            [matTooltip]="collapsed ? 'Logout' : ''">
+
+            <mat-icon>
+
+                logout
+
+            </mat-icon>
+
+            <span *ngIf="!collapsed">
+
+                Logout
+
+            </span>
+
+        </a>
+
+    </div>
+
+</div>

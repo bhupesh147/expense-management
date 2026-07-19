@@ -1,0 +1,46 @@
+html,
+body{
+
+  height:100%;
+
+}
+
+body{
+
+  margin:0;
+
+  font-family: Roboto,"Helvetica Neue",sans-serif;
+
+  background:#f8fafc;
+
+  color:#1e293b;
+
+}
+
+.success-snackbar{
+
+--mdc-snackbar-container-color:#16a34a !important;
+--mdc-snackbar-supporting-text-color:white !important;
+
+}
+
+.error-snackbar{
+
+--mdc-snackbar-container-color:#dc2626 !important;
+--mdc-snackbar-supporting-text-color:white !important;
+
+}
+
+.warning-snackbar{
+
+--mdc-snackbar-container-color:#f59e0b !important;
+--mdc-snackbar-supporting-text-color:white !important;
+
+}
+
+.info-snackbar{
+
+--mdc-snackbar-container-color:#2563eb !important;
+--mdc-snackbar-supporting-text-color:white !important;
+
+}
