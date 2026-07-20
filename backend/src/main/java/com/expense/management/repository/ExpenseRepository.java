@@ -12,15 +12,13 @@ import org.springframework.data.jpa.repository.Query;
 import com.expense.management.constant.ExpenseStatus;
 import com.expense.management.dto.response.LatestRequestDto;
 import com.expense.management.dto.response.RecentExpenseDto;
-import com.expense.management.dto.response.RecentRequestDto;
 import com.expense.management.entity.Expense;
-import com.expense.management.service.AdminDashboardStatistics;
 import com.expense.management.service.CategoryExpenseProjection;
 import com.expense.management.service.DashboardStatistics;
 import com.expense.management.service.LatestRequestProjection;
 import com.expense.management.service.MonthlyExpenseProjection;
 import com.expense.management.service.RecentRequestProjection;
-import com.expense.management.service.UserGrowthProjection;
+
 
 public interface ExpenseRepository extends
         JpaRepository<Expense, Long>,
@@ -38,6 +36,11 @@ public interface ExpenseRepository extends
     
     List<Expense> findAllByStatus(ExpenseStatus status); 
     List<Expense> findAllByOrderBySubmittedAtDesc();
+    
+    long countByCategoryId(Long categoryId);
+    
+
+
 
     // ==========================================
     // Dashboard Statistics
@@ -172,22 +175,6 @@ public interface ExpenseRepository extends
     		        Pageable pageable
     		);
     
-    @Query("""
-    		SELECT
-
-    		MONTH(u.createdAt) as month,
-
-    		COUNT(u.id) as users
-
-    		FROM User u
-
-    		WHERE YEAR(u.createdAt)=YEAR(CURRENT_DATE)
-
-    		GROUP BY MONTH(u.createdAt)
-
-    		ORDER BY MONTH(u.createdAt)
-    		""")
-    		List<UserGrowthProjection> getUserGrowth();
     
     
     

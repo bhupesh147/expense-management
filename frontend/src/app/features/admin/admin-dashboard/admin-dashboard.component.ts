@@ -12,9 +12,10 @@ import {
   ApprovalSummary,
   CategoryChart,
   DashboardCard,
+  LatestRequest,
   MonthlyExpense,
   RecentRequest,
-  UserGrowth
+  RecentUser,
 } from '../../../core/models/admin-dashboard-response';
 
 
@@ -40,13 +41,9 @@ export class AdminDashboardComponent implements OnInit {
   cards: DashboardCard[] = [];
   recentRequests: RecentRequest[] = [];
   approvalSummary: ApprovalSummary[] = [];
-  userChartData: ChartConfiguration<'line'>['data'] = {
+  recentUsers: RecentUser[] = [];
+  latestRequests: LatestRequest[] = [];
 
-    labels: [],
-
-    datasets: []
-
-};
   expenseTrendData: ChartConfiguration<'line'>['data'] = {
 
     labels: [],
@@ -96,6 +93,9 @@ private loadDashboard(): void {
               this.buildCategoryChart(
                  dashboard.categories
              );
+             this.recentUsers = dashboard.recentUsers;
+
+             this.latestRequests = dashboard.latestRequests;    
 
             },
 
@@ -217,9 +217,6 @@ position:'bottom'
 
 };
 
-
-
-
 lineChartOptions: ChartConfiguration<'line'>['options'] = {
 
 responsive:true,
@@ -255,102 +252,6 @@ lineOptions: ChartConfiguration<'line'>['options'] = {
   }
 
 };
-
-// userChartData: ChartConfiguration<'line'>['data'] = {
-//   labels: ['Jan','Feb','Mar','Apr','May','Jun'],
-//   datasets: [
-//     {
-//       data: [5,8,12,10,18,22],
-//       label: 'Users',
-//       fill: true,
-//       tension: .4
-//     }
-//   ]
-// };
-
-private buildUserGrowth(
-    users: UserGrowth[]
-): void {
-
-    this.userChartData = {
-
-        labels: users.map(x => x.month),
-
-        datasets: [
-
-            {
-
-                label: 'Users',
-
-                data: users.map(x => x.users),
-
-                fill: true,
-
-                tension: .4
-
-            }
-
-        ]
-
-    };
-
-}
-
-recentUsers = [
-
-  {
-    name:'Rahul Sharma',
-    role:'Employee',
-    joined:'Today'
-  },
-
-  {
-    name:'Priya Patel',
-    role:'Manager',
-    joined:'Yesterday'
-  },
-
-  {
-    name:'Amit Verma',
-    role:'Employee',
-    joined:'2 days ago'
-  },
-
-  {
-    name:'Sneha Gupta',
-    role:'Employee',
-    joined:'Last Week'
-  }
-
-];
-
-latestRequests = [
-
-  {
-    employee:'Rahul Sharma',
-    category:'Travel',
-    amount:2450
-  },
-
-  {
-    employee:'Amit Verma',
-    category:'Hotel',
-    amount:8900
-  },
-
-  {
-    employee:'Priya Patel',
-    category:'Food',
-    amount:780
-  },
-
-  {
-    employee:'Vikas Singh',
-    category:'Fuel',
-    amount:1950
-  }
-
-];
 
   getGreeting(): string {
 

@@ -239,9 +239,6 @@ public class DashboardServiceImpl implements DashboardService {
                 .latestRequests(
                         getLatestRequests())
 
-                .userRegistrationTrend(
-                        getUserRegistrationTrend())
-
                 .build();
 
     }
@@ -347,14 +344,20 @@ public class DashboardServiceImpl implements DashboardService {
     
     private List<RecentUserDto> getRecentUsers() {
 
-        return userRepository
-                .getRecentUsers(
-                        PageRequest.of(0,4))
-                .stream()
-                .map(dashboardMapper::toRecentUserDto)
-                .toList();
+//        return userRepository
+//                .getRecentUsers(
+//                        PageRequest.of(0,4))
+//                .stream()
+//                .map(dashboardMapper::toRecentUserDto)
+//                .toList();
+    	return userRepository.findRecentUsers(PageRequest.of(0,4))
+        .stream()
+        .map(dashboardMapper::toRecentUserDto)
+        .toList();
 
     }
+   
+    
     
     private List<LatestRequestDto> getLatestRequests() {
 
@@ -363,16 +366,6 @@ public class DashboardServiceImpl implements DashboardService {
                         PageRequest.of(0,4))
                 .stream()
                 .map(dashboardMapper::toLatestRequestDto)
-                .toList();
-
-    }
-    
-    private List<UserRegistrationDto> getUserRegistrationTrend() {
-
-        return userRepository
-                .getUserRegistrationTrend()
-                .stream()
-                .map(dashboardMapper::toUserRegistrationDto)
                 .toList();
 
     }

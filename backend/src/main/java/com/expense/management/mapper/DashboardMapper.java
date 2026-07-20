@@ -18,14 +18,14 @@ import com.expense.management.dto.response.MonthlyExpenseDto;
 import com.expense.management.dto.response.RecentExpenseDto;
 import com.expense.management.dto.response.RecentRequestDto;
 import com.expense.management.dto.response.RecentUserDto;
-import com.expense.management.dto.response.UserRegistrationDto;
 import com.expense.management.entity.Expense;
+import com.expense.management.entity.Role;
+import com.expense.management.entity.User;
 import com.expense.management.service.CategoryExpenseProjection;
 import com.expense.management.service.LatestRequestProjection;
 import com.expense.management.service.MonthlyExpenseProjection;
 import com.expense.management.service.RecentRequestProjection;
 import com.expense.management.service.RecentUserProjection;
-import com.expense.management.service.UserGrowthProjection;
 
 @Mapper(componentModel = "spring")
 public interface DashboardMapper {
@@ -93,32 +93,49 @@ public interface DashboardMapper {
 
     }
     
-    default UserRegistrationDto toUserRegistrationDto(
-            UserGrowthProjection projection) {
-
-        String month = Month
-                .of(projection.getMonth())
-                .getDisplayName(
-                        TextStyle.SHORT,
-                        Locale.ENGLISH
-                );
-
-        return UserRegistrationDto.builder()
-                .month(month)
-                .total(projection.getTotal())
-                .build();
-
-    }
+//    default UserRegistrationDto toUserRegistrationDto(
+//            UserGrowthProjection projection) {
+//
+//        String month = Month
+//                .of(projection.getMonth())
+//                .getDisplayName(
+//                        TextStyle.SHORT,
+//                        Locale.ENGLISH
+//                );
+//
+//        return UserRegistrationDto.builder()
+//                .month(month)
+//                .total(projection.getTotal())
+//                .build();
+//
+//    }
     
-    default RecentUserDto toRecentUserDto(
-            RecentUserProjection projection) {
+//    default RecentUserDto toRecentUserDto(
+//            RecentUserProjection projection) {
+//
+//        return RecentUserDto.builder()
+//                .name(projection.getName())
+//                .role(projection.getRole())
+//                .createdAt(getJoinedText(projection.getCreatedAt()))
+//                .build();
+//
+//    }
+    
+    default RecentUserDto toRecentUserDto(User user) {
 
         return RecentUserDto.builder()
-                .name(projection.getName())
-                .role(projection.getRole())
-                .createdAt(getJoinedText(projection.getCreatedAt()))
-                .build();
 
+                .name(user.getFullName())
+
+                .role(user.getRoles()
+                        .stream()
+                        .findFirst()
+                        .map(Role::getName)
+                        .orElse("USER"))
+
+                .joined(getJoinedText(user.getCreatedAt()))
+
+                .build();
     }
     
      private String getJoinedText(LocalDateTime createdAt) {

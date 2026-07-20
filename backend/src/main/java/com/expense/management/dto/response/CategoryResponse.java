@@ -1,9 +1,9 @@
 package com.expense.management.dto.response;
 
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 
-@Data
+@Getter
 @Builder
 public class CategoryResponse {
 
@@ -12,5 +12,9 @@ public class CategoryResponse {
     private String name;
 
     private String description;
+
+    private String icon;
+
+    private Long expenseCount;
 
 }

@@ -65,7 +65,11 @@ export class LoginComponent {
 
     this.snackbar.success(response.message);
 
-      this.router.navigate(['/dashboard']);
+        if (this.authService.hasRole('ADMIN')) {
+    this.router.navigate(['/admin/dashboard']);
+  } else {
+    this.router.navigate(['/user/dashboard']);
+  }
 
     },
 

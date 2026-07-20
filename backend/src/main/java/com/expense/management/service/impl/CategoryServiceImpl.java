@@ -8,11 +8,14 @@ import org.springframework.transaction.annotation.Transactional;
 import com.expense.management.dto.request.CreateCategoryRequest;
 import com.expense.management.dto.request.UpdateCategoryRequest;
 import com.expense.management.dto.response.CategoryResponse;
+import com.expense.management.dto.response.CategoryStatsResponse;
 import com.expense.management.entity.Category;
+import com.expense.management.exception.BadRequestException;
 import com.expense.management.exception.DuplicateResourceException;
 import com.expense.management.exception.ResourceNotFoundException;
 import com.expense.management.mapper.CategoryMapper;
 import com.expense.management.repository.CategoryRepository;
+import com.expense.management.repository.ExpenseRepository;
 import com.expense.management.service.CategoryService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,8 +26,12 @@ import lombok.RequiredArgsConstructor;
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
+    
+    private final ExpenseRepository expenseRepository;
 
     private final CategoryMapper categoryMapper;
+    
+    
 
     @Override
     public CategoryResponse create(CreateCategoryRequest request) {
@@ -44,10 +51,10 @@ public class CategoryServiceImpl implements CategoryService {
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAll() {
 
-        return categoryRepository.findAll()
-                .stream()
-                .map(categoryMapper::toResponse)
-                .toList();
+    	return categoryRepository.findAllWithExpenseCount()
+    	        .stream()
+    	        .map(categoryMapper::toResponse)
+    	        .toList();
     }
 
     @Override
@@ -86,11 +93,61 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void delete(Long id) {
 
+
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Category not found"));
+                        new ResourceNotFoundException(
+                                "Category not found"
+                        ));
+
+
+        long expenseCount =
+                expenseRepository.countByCategoryId(id);
+
+
+
+        if(expenseCount > 0){
+
+            throw new BadRequestException(
+                    "Cannot delete category. "
+                    + expenseCount
+                    + " expenses are associated with this category"
+            );
+
+        }
+
 
         categoryRepository.delete(category);
+
+    }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public CategoryStatsResponse getStats(){
+
+
+        long total =
+                categoryRepository.count();
+
+
+        long unused =
+                categoryRepository.countUnusedCategories();
+
+
+        long active =
+                total - unused;
+
+
+        return CategoryStatsResponse.builder()
+
+                .totalCategories(total)
+
+                .activeCategories(active)
+
+                .unusedCategories(unused)
+
+                .build();
+
     }
 
 }

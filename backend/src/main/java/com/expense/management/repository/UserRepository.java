@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 
 import com.expense.management.entity.User;
 import com.expense.management.service.RecentUserProjection;
-import com.expense.management.service.UserGrowthProjection;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -20,15 +19,15 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);
     long count();
     
-    @Query("""
-    		SELECT
-    		MONTH(u.createdAt) as month,
-    		COUNT(u) as total
-    		FROM User u
-    		GROUP BY MONTH(u.createdAt)
-    		ORDER BY MONTH(u.createdAt)
-    		""")
-    		List<UserGrowthProjection> getUserRegistrationTrend();
+//    @Query("""
+//    		SELECT
+//    		MONTH(u.createdAt) as month,
+//    		COUNT(u) as total
+//    		FROM User u
+//    		GROUP BY MONTH(u.createdAt)
+//    		ORDER BY MONTH(u.createdAt)
+//    		""")
+//    		List<UserGrowthProjection> getUserRegistrationTrend();
     
     @Query("""
     		SELECT
@@ -40,6 +39,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
     		ORDER BY u.createdAt DESC
     		""")
     		List<RecentUserProjection> getRecentUsers(Pageable pageable);
+    
+    @Query("""
+    		SELECT u
+    		FROM User u
+    		ORDER BY u.createdAt DESC
+    		""")
+    		List<User> findRecentUsers(Pageable pageable);
     
     
 }

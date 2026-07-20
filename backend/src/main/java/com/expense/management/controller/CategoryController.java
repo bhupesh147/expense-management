@@ -12,6 +12,7 @@ import com.expense.management.dto.request.CreateCategoryRequest;
 import com.expense.management.dto.request.UpdateCategoryRequest;
 import com.expense.management.dto.response.ApiResponse;
 import com.expense.management.dto.response.CategoryResponse;
+import com.expense.management.dto.response.CategoryStatsResponse;
 import com.expense.management.service.CategoryService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -97,5 +98,22 @@ public class CategoryController {
                 .build();
     }
 
+    
+    @GetMapping("/stats")
+    @PreAuthorize("hasAnyRole('ADMIN','USER')")
+    @Operation(summary="Get category statistics")
+    public ResponseEntity<ApiResponse<CategoryStatsResponse>> getStats(){
+
+
+        return ResponseEntity.ok(
+
+            buildResponse(
+                "Category stats fetched successfully",
+                categoryService.getStats()
+            )
+
+        );
+
+    }
 
 }

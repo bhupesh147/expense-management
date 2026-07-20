@@ -5,6 +5,7 @@ import java.util.List;
 import com.expense.management.dto.request.CreateCategoryRequest;
 import com.expense.management.dto.request.UpdateCategoryRequest;
 import com.expense.management.dto.response.CategoryResponse;
+import com.expense.management.dto.response.CategoryStatsResponse;
 
 public interface CategoryService {
 
@@ -17,5 +18,7 @@ public interface CategoryService {
     CategoryResponse getById(Long id);
 
     List<CategoryResponse> getAll();
+    
+    CategoryStatsResponse getStats();
 
 }

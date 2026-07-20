@@ -12,7 +12,9 @@ export interface AdminDashboardResponse {
 
   categories: CategoryChart[];
 
-  userGrowth: UserGrowth[];
+  recentUsers: RecentUser[];
+
+  latestRequests: LatestRequest[];
 
 }
 
@@ -68,10 +70,24 @@ export interface MonthlyExpense {
 
 }
 
-export interface UserGrowth {
+export interface RecentUser {
 
-    month: string;
+  name: string;
 
-    users: number;
+  role: string;
+
+  joined: string;
 
 }
+
+export interface LatestRequest {
+
+  employee: string;
+
+  category: string;
+
+  amount: number;
+
+}
+
+

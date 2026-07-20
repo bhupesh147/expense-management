@@ -1,0 +1,187 @@
+<div class="dialog-container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div
+        mat-dialog-title
+        class="dialog-title">
+
+        <div class="title-icon">
+
+            <mat-icon>
+
+                {{ icon.value || 'folder' }}
+
+            </mat-icon>
+
+        </div>
+
+        <div class="title-content">
+
+            <h2>
+
+                {{ data.title }}
+
+            </h2>
+
+            <p>
+
+                Create or update an expense category.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         BODY
+    ========================== -->
+
+    <mat-dialog-content>
+
+        <form
+            class="category-form"
+            [formGroup]="categoryForm">
+
+            <!-- NAME -->
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Category Name</mat-label>
+
+                <input
+                    matInput
+                    maxlength="100"
+                    formControlName="name"
+                    placeholder="Ex: Travel">
+
+                <mat-icon matSuffix>
+
+                    category
+
+                </mat-icon>
+
+                <mat-hint align="end">
+
+                    {{ name.value.length }}/100
+
+                </mat-hint>
+
+            </mat-form-field>
+
+            <!-- DESCRIPTION -->
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Description</mat-label>
+
+                <textarea
+                    matInput
+                    rows="3"
+                    maxlength="255"
+                    formControlName="description">
+
+                </textarea>
+
+                <mat-hint align="end">
+
+                    {{ description.value.length }}/255
+
+                </mat-hint>
+
+            </mat-form-field>
+
+            <!-- ICON -->
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Category Icon</mat-label>
+
+                <mat-select formControlName="icon">
+
+                    <mat-option
+                        *ngFor="let item of icons"
+                        [value]="item">
+
+                        <div class="icon-option">
+
+                            <mat-icon>{{ item }}</mat-icon>
+
+                            <span>{{ item }}</span>
+
+                        </div>
+
+                    </mat-option>
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <!-- PREVIEW -->
+
+            <div class="preview-card">
+
+                <div class="preview-icon">
+
+                    <mat-icon>
+
+                        {{ icon.value }}
+
+                    </mat-icon>
+
+                </div>
+
+                <div class="preview-content">
+
+                    <h3>
+
+                        {{ name.value || 'Category Name' }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ description.value || 'Category description will appear here.' }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </mat-dialog-content>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <mat-dialog-actions>
+
+        <button
+            mat-stroked-button
+            (click)="onCancel()">
+
+            Cancel
+
+        </button>
+
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="onSave()"
+            [disabled]="categoryForm.invalid">
+
+            <mat-icon>save</mat-icon>
+
+            {{ data.buttonText }}
+
+        </button>
+
+    </mat-dialog-actions>
+
+</div>

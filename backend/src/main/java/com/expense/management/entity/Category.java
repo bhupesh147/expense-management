@@ -3,7 +3,6 @@ package com.expense.management.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 @Entity
 @Table(name = "categories")
 @Getter
@@ -22,4 +21,7 @@ public class Category {
 
     @Column(length = 255)
     private String description;
+
+    @Column(nullable = false, length = 50)
+    private String icon;
 }

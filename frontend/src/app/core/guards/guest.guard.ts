@@ -1,22 +1,21 @@
 import { inject } from '@angular/core';
-import { Router, CanActivateFn } from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router';
 
 import { AuthService } from '../services/auth.service';
 
 export const guestGuard: CanActivateFn = () => {
 
   const authService = inject(AuthService);
-
   const router = inject(Router);
 
-  if (authService.isLoggedIn()) {
-
-    router.navigate(['/dashboard']);
-
-    return false;
-
+  if (!authService.isLoggedIn()) {
+    return true;
   }
 
-  return true;
+  if (authService.hasRole('ADMIN')) {
+    return router.createUrlTree(['/admin/dashboard']);
+  }
+
+  return router.createUrlTree(['/user/dashboard']);
 
 };
