@@ -56,30 +56,13 @@ public class DashboardServiceImpl implements DashboardService {
         DashboardStatistics statistics =
                 expenseRepository.getDashboardStatistics(userId);
         
-        LocalDateTime start = LocalDate.now().atStartOfDay();
-        LocalDateTime end = start.plusDays(1);
-
-        long pending = expenseRepository.countByStatus(ExpenseStatus.PENDING);
-
-        long approvedToday =
-                expenseRepository.countByStatusAndApprovedAtBetween(
-                        ExpenseStatus.APPROVED,
-                        start,
-                        end);
-
-        long rejectedToday =
-                expenseRepository.countByStatusAndRejectedAtBetween(
-                        ExpenseStatus.REJECTED,
-                        start,
-                        end);
-        
 
         return UserDashboardResponse.builder()
                 .cards(getDashboardCards(statistics))
                 .budgetOverview(getBudgetOverview(statistics))
                 .recentExpenses(getRecentExpenses(userId))
                 .categories(getCategorySummary(userId))
-                .approvalSummary(getApprovalSummary(pending, approvedToday, rejectedToday))
+                .approvalSummary(getUserApprovalSummary(userId))
                 .monthlyExpenseTrend(getMonthlyExpense(userId))
                 .activities(getActivities())
                 .upcomingBills(getUpcomingBills())
@@ -139,11 +122,9 @@ public class DashboardServiceImpl implements DashboardService {
     
     private List<CategoryChartDto> getCategorySummary(Long userId) {
 
-        return expenseRepository
-                .getCategorySummary(userId)
-                .stream()
-                .map(dashboardMapper::toCategoryChartDto)
-                .toList();
+        return dashboardMapper.toCategoryChartDtos(
+                expenseRepository.getCategorySummary(userId)
+        );
 
     }
 
@@ -157,6 +138,55 @@ public class DashboardServiceImpl implements DashboardService {
 
     }
 
+    
+    private List<ApprovalSummaryDto> getUserApprovalSummary(Long userId) {
+
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.plusDays(1).atStartOfDay();
+
+        long pending = expenseRepository.countByUserIdAndStatus(
+                userId,
+                ExpenseStatus.PENDING
+        );
+
+        long approvedToday = expenseRepository
+                .countByUserIdAndStatusAndApprovedAtBetween(
+                        userId,
+                        ExpenseStatus.APPROVED,
+                        start,
+                        end
+                );
+
+        long rejectedToday = expenseRepository
+                .countByUserIdAndStatusAndRejectedAtBetween(
+                        userId,
+                        ExpenseStatus.REJECTED,
+                        start,
+                        end
+                );
+
+        return List.of(
+                ApprovalSummaryDto.builder()
+                        .title("Approved")
+                        .value((int) approvedToday)
+                        .color("green")
+                        .build(),
+
+                ApprovalSummaryDto.builder()
+                        .title("Pending")
+                        .value((int) pending)
+                        .color("orange")
+                        .build(),
+
+                ApprovalSummaryDto.builder()
+                        .title("Rejected")
+                        .value((int) rejectedToday)
+                        .color("red")
+                        .build()
+        );
+    }
+    
     private List<UpcomingBillDto> getUpcomingBills() {
 
         return Collections.emptyList();
@@ -304,16 +334,19 @@ public class DashboardServiceImpl implements DashboardService {
                  ApprovalSummaryDto.builder()
                          .title("Approved")
                          .value((int) approvedToday)
+                         .color("green")
                          .build(),
 
                  ApprovalSummaryDto.builder()
                          .title("Pending")
                          .value((int) pending)
+                         .color("orange")
                          .build(),
 
                  ApprovalSummaryDto.builder()
                          .title("Rejected")
                          .value((int) rejectedToday)
+                         .color("red")
                          .build()
 
          );
@@ -334,22 +367,14 @@ public class DashboardServiceImpl implements DashboardService {
     
     private List<CategoryChartDto> getAdminCategorySummary() {
 
-        return expenseRepository
-                .getAdminCategorySummary()
-                .stream()
-                .map(dashboardMapper::toCategoryChartDto)
-                .toList();
+        return dashboardMapper.toCategoryChartDtos(
+                expenseRepository.getAdminCategorySummary()
+        );
 
     }
     
     private List<RecentUserDto> getRecentUsers() {
 
-//        return userRepository
-//                .getRecentUsers(
-//                        PageRequest.of(0,4))
-//                .stream()
-//                .map(dashboardMapper::toRecentUserDto)
-//                .toList();
     	return userRepository.findRecentUsers(PageRequest.of(0,4))
         .stream()
         .map(dashboardMapper::toRecentUserDto)

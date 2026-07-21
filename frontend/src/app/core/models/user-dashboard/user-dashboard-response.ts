@@ -14,7 +14,7 @@ export interface UserDashboardResponse {
 
   activities: Activity[];
 
-  monthlyExpenseTrend: number[];
+  monthlyExpenseTrend: MonthlyExpenseTrend[];
 
 }
 
@@ -99,5 +99,12 @@ export interface BudgetOverview {
     remaining: number;
 
     usedPercentage: number;
+
+}
+
+export interface MonthlyExpenseTrend {
+
+    month: string;
+    amount: number;
 
 }

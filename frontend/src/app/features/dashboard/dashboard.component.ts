@@ -137,62 +137,32 @@ private buildCharts(
     dashboard: UserDashboardResponse
 ): void {
 
-    this.expenseTrendData = {
-
-        labels: [
-
-            'Jan',
-            'Feb',
-            'Mar',
-            'Apr',
-            'May',
-            'Jun',
-            'Jul',
-            'Aug',
-            'Sep',
-            'Oct',
-            'Nov',
-            'Dec'
-
-        ],
-
-        datasets: [
-
-            {
-
-                label: 'Expense',
-
-                data: dashboard.monthlyExpenseTrend,
-
-                fill: true,
-
-                tension: .4
-
-            }
-
-        ]
-
-    };
+   this.expenseTrendData = {
+  labels: dashboard.monthlyExpenseTrend.map(t => t.month),
+  datasets: [
+    {
+      label: 'Expense',
+      data: dashboard.monthlyExpenseTrend.map(t => t.amount),
+      fill: true,
+      tension: .4
+    }
+  ]
+};
 
 
 
-    this.categoryChartData = {
+const categoryColors = dashboard.categories.map(c => c.color);
 
-        labels:
-            dashboard.categories.map(c => c.name),
-
-        datasets: [
-
-            {
-
-                data:
-                    dashboard.categories.map(c => c.amount)
-
-            }
-
-        ]
-
-    };
+this.categoryChartData = {
+  labels: dashboard.categories.map(c => c.name),
+  datasets: [
+    {
+      data: dashboard.categories.map(c => c.amount),
+      backgroundColor: categoryColors,
+      hoverBackgroundColor: categoryColors
+    }
+  ]
+};
 
 
 

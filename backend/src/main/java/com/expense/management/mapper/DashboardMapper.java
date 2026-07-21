@@ -6,11 +6,14 @@ import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import com.expense.management.constant.Constants;
 import com.expense.management.dto.response.ApprovalSummaryDto;
 import com.expense.management.dto.response.CategoryChartDto;
 import com.expense.management.dto.response.LatestRequestDto;
@@ -168,34 +171,28 @@ public interface DashboardMapper {
     }
     
 
-    default CategoryChartDto toCategoryChartDto(CategoryExpenseProjection projection) {
+     default List<CategoryChartDto> toCategoryChartDtos(
+    	        List<CategoryExpenseProjection> projections) {
 
-        return CategoryChartDto.builder()
-                .name(projection.getCategory())
-                .amount(projection.getTotal())
-                .color(getCategoryColor(projection.getCategory()))
-                .build();
+    	    List<CategoryChartDto> result = new ArrayList<>();
 
-    }
+    	    for (int i = 0; i < projections.size(); i++) {
+
+    	        CategoryExpenseProjection projection = projections.get(i);
+
+    	        result.add(
+    	                CategoryChartDto.builder()
+    	                        .name(projection.getCategory())
+    	                        .amount(projection.getTotal())
+    	                        .color(Constants.COLORS[i % Constants.COLORS.length])
+    	                        .build()
+    	        );
+    	    }
+
+    	    return result;
+    	}
     
-    private String getCategoryColor(String category) {
 
-        return switch (category.toLowerCase()) {
-
-            case "travel" -> "#3B82F6";
-
-            case "food" -> "#10B981";
-
-            case "fuel" -> "#F59E0B";
-
-            case "shopping" -> "#EC4899";
-
-            case "hotel" -> "#8B5CF6";
-
-            default -> "#6B7280";
-        };
-
-    }
     
     default ApprovalSummaryDto toApprovalSummaryDto(
             String title,

@@ -123,6 +123,24 @@ public interface ExpenseRepository extends
             LocalDateTime start,
             LocalDateTime end);
     
+    
+    
+    long countByUserIdAndStatus(Long userId,ExpenseStatus status);
+
+    long countByUserIdAndStatusAndApprovedAtBetween(
+    		Long userId,
+            ExpenseStatus status,
+            LocalDateTime start,
+            LocalDateTime end);
+
+    long countByUserIdAndStatusAndRejectedAtBetween(
+    		Long userId,
+            ExpenseStatus status,
+            LocalDateTime start,
+            LocalDateTime end);
+    
+    
+    
     @Query("""
     		SELECT
     		u.fullName as employee,
