@@ -1,5 +1,6 @@
 package com.expense.management.repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +14,7 @@ import com.expense.management.constant.ExpenseStatus;
 import com.expense.management.dto.response.LatestRequestDto;
 import com.expense.management.dto.response.RecentExpenseDto;
 import com.expense.management.entity.Expense;
+import com.expense.management.entity.User;
 import com.expense.management.service.CategoryExpenseProjection;
 import com.expense.management.service.DashboardStatistics;
 import com.expense.management.service.LatestRequestProjection;
@@ -193,7 +195,7 @@ public interface ExpenseRepository extends
     		        Pageable pageable
     		);
     
-    
+ 
     
     
 }
