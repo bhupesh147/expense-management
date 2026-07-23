@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
+import { AiChatComponent } from '../../shared/components/ai-chat/ai-chat.component';
 
 @Component({
   selector: 'app-main-layout',
@@ -18,6 +19,7 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
     RouterOutlet,
     SidebarComponent,
     ToolbarComponent,
+    AiChatComponent,
     MatSidenavModule,
     MatToolbarModule,
     MatIconModule,

@@ -12,6 +12,10 @@ import {
 } from 'chart.js';
 import { DashboardService } from '../../core/services/dashboard.service';
 import { Activity, ApprovalSummary, BudgetOverview, CategoryChart, DashboardCard, RecentExpense, UpcomingBill, UserDashboardResponse } from '../../core/models/user-dashboard/user-dashboard-response';
+import { AIService } from '../../core/services/ai.service';
+import { ExpenseSummaryResponse } from '../../core/models/ai/expense-summary-response';
+import { AddExpenseComponent } from '../expense/add-expense/add-expense.component';
+import { MatDialog } from '@angular/material/dialog';
 
 
 
@@ -30,9 +34,15 @@ import { Activity, ApprovalSummary, BudgetOverview, CategoryChart, DashboardCard
 })
 export class DashboardComponent implements OnInit {
 
-  constructor(private dashboardService: DashboardService){}
+  constructor(private dashboardService: DashboardService,
+              private aiService: AIService,
+              private dialog: MatDialog){}
 
 today = new Date();
+
+aiLoading = false;
+
+aiSummary?: ExpenseSummaryResponse;
 
 cards: DashboardCard[] = [];
 
@@ -200,8 +210,42 @@ this.categoryChartData = {
 
   addExpense() {
 
-    console.log('Add Expense');
+     const dialogRef = this.dialog.open(AddExpenseComponent, {
+
+    width: '700px',
+
+    disableClose: true,
+
+    autoFocus: false
+
+  });
 
   }
+
+generateAiSummary(): void {
+
+  this.aiLoading = true;
+
+  this.aiService.getExpenseSummary().subscribe({
+
+    next: response => {
+
+      this.aiSummary = response;
+
+      this.aiLoading = false;
+
+    },
+
+    error: error => {
+
+      console.error(error);
+
+      this.aiLoading = false;
+
+    }
+
+  });
+
+}
 
 }

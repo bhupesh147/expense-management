@@ -100,6 +100,114 @@
 
 
 <!-- ======================================
+     AI Finance Assistant
+====================================== -->
+
+<div class="ai-card">
+
+    <div class="ai-header">
+
+        <div class="ai-title">
+
+            <div class="ai-icon">
+
+                <mat-icon>auto_awesome</mat-icon>
+
+            </div>
+
+            <div>
+
+                <h2>AI Finance Assistant</h2>
+
+                <span>Powered by OpenAI</span>
+
+            </div>
+
+        </div>
+
+<button
+    mat-raised-button
+    color="primary"
+    (click)="generateAiSummary()"
+    [disabled]="aiLoading">
+
+    <mat-icon>
+
+        auto_awesome
+
+    </mat-icon>
+
+    {{ aiLoading ? 'Analyzing...' : 'Analyze My Expenses' }}
+
+</button>
+
+    </div>
+
+<div *ngIf="!aiSummary" class="ai-placeholder">
+
+    <mat-icon>smart_toy</mat-icon>
+
+    <h3>No AI analysis yet</h3>
+
+    <p>
+
+        Click <strong>Analyze My Expenses</strong> to generate personalized financial insights.
+
+    </p>
+
+</div>
+
+<div
+    *ngIf="aiSummary"
+    class="ai-result">
+
+    <div class="score">
+
+        {{ aiSummary.spendingScore }}/100
+
+    </div>
+
+    <h3>Overall Summary</h3>
+
+    <p>
+
+        {{ aiSummary.overallSummary }}
+
+    </p>
+
+    <h3>Highest Spending Category</h3>
+
+    <p>
+
+        {{ aiSummary.highestSpendingCategory }}
+
+    </p>
+
+    <h3>Spending Pattern</h3>
+
+    <p>
+
+        {{ aiSummary.spendingPattern }}
+
+    </p>
+
+    <h3>Recommendations</h3>
+
+    <ul>
+
+        <li *ngFor="let recommendation of aiSummary.recommendations">
+
+            {{ recommendation }}
+
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+
+<!-- ======================================
      Dashboard Middle
 ======================================= -->
 

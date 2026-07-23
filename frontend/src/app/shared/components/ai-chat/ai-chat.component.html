@@ -1,0 +1,54 @@
+<button
+    class="chat-button"
+    (click)="toggleChat()">
+
+    <mat-icon>
+
+        smart_toy
+
+    </mat-icon>
+
+</button>
+
+<div
+    class="chat-window"
+    *ngIf="isOpen">
+
+    <div class="chat-header">
+
+        🤖 Expense AI
+
+    </div>
+
+    <div class="chat-body">
+
+        <div
+            *ngFor="let msg of messages"
+            [ngClass]="msg.role">
+
+            {{msg.message}}
+
+        </div>
+
+    </div>
+
+    <div class="chat-footer">
+
+        <input
+            [(ngModel)]="question"
+            placeholder="Ask anything...">
+
+        <button
+            (click)="sendMessage()">
+
+            <mat-icon>
+
+                send
+
+            </mat-icon>
+
+        </button>
+
+    </div>
+
+</div>

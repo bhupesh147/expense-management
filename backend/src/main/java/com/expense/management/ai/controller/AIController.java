@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/ai")
+@CrossOrigin("*")
 @RequiredArgsConstructor
 public class AIController {
 
